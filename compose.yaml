@@ -1,0 +1,32 @@
+services:
+  load_balancer:
+    image: simple-lb-demo-load-balancer:latest
+    build:
+      context: ./load_balancer
+    ports:
+      - "8080:80"
+    depends_on:
+      - worker1
+      - worker2
+
+  worker1:
+    image: simple-lb-demo-worker:latest
+    build:
+      context: ./worker
+      args:
+        RUBY_VERSION: "4.0"
+    environment:
+      WORKER_NAME: worker1
+      RAILS_ENV: production
+      SECRET_KEY_BASE: demo-secret-key-base-for-worker1
+
+  worker2:
+    image: simple-lb-demo-worker:latest
+    build:
+      context: ./worker
+      args:
+        RUBY_VERSION: "4.0"
+    environment:
+      WORKER_NAME: worker2
+      RAILS_ENV: production
+      SECRET_KEY_BASE: demo-secret-key-base-for-worker2
