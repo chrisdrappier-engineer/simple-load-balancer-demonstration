@@ -18,6 +18,7 @@ services:
     environment:
       WORKER_NAME: worker1
       RAILS_ENV: production
+      RACK_ENV: production
       SECRET_KEY_BASE: demo-secret-key-base-for-worker1
 
   worker2:
@@ -29,4 +30,5 @@ services:
     environment:
       WORKER_NAME: worker2
       RAILS_ENV: production
+      RACK_ENV: production
       SECRET_KEY_BASE: demo-secret-key-base-for-worker2

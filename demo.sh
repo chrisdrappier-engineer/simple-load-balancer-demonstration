@@ -11,7 +11,14 @@ docker build -t simple-lb-demo-worker:latest ./worker
 compose up -d
 
 printf "\nWaiting for the load balancer"
+attempts=0
 until curl -fsS http://localhost:8080/health >/dev/null 2>&1; do
+  attempts=$((attempts + 1))
+  if [ "$attempts" -ge 60 ]; then
+    printf "\n\nTimed out waiting for http://localhost:8080/health\n\n"
+    compose ps
+    exit 1
+  fi
   printf "."
   sleep 1
 done
